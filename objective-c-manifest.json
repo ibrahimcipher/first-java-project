@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "FirstObjectiveCProject",
+    "version": "1.0.0",
+    "type": "objective-c-console-application",
+    "language": "objective-c",
+    "language_version": "11",
+    "framework": "objective-c",
+    "compiler": "clang"
+  },
+  "runtime": {
+    "container_image": "debian:12.11-slim",
+    "os": "linux",
+    "architecture": "amd64"
+  },
+  "compilation": {
+    "source_language": "objective-c",
+    "language_standard": "objective-c11",
+    "compiler": "clang",
+    "toolchain": "clang-14-gnu-runtime",
+    "build_system": "cmake",
+    "build_type": "Release"
+  },
+  "source": {
+    "root_directory": "./first-objective-c-app",
+    "source_paths": ["src/main.m"],
+    "entrypoint": "build/FirstObjectiveCProject",
+    "project_file": "CMakeLists.txt"
+  },
+  "build": {
+    "mode": "online",
+    "dependency_manager": "apt",
+    "commands": [
+      {
+        "name": "Install Objective-C toolchain and configure",
+        "command": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates clang cmake make gnustep-base-runtime gnustep-make libgnustep-base-dev libobjc-12-dev && rm -rf /var/lib/apt/lists/* && cmake -E remove_directory build && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OBJC_COMPILER=/usr/bin/clang -DCMAKE_OBJC_STANDARD=11 -DCMAKE_OBJC_STANDARD_REQUIRED=ON -DCMAKE_OBJC_EXTENSIONS=OFF",
+        "timeout_seconds": 600
+      },
+      {
+        "name": "Build application",
+        "command": "cmake --build build --config Release --parallel 2",
+        "timeout_seconds": 300
+      },
+      {
+        "name": "Run application",
+        "command": "cp build/FirstObjectiveCProject /tmp/FirstObjectiveCProject && chmod +x /tmp/FirstObjectiveCProject && /tmp/FirstObjectiveCProject",
+        "timeout_seconds": 120
+      }
+    ]
+  },
+  "dependencies": {
+    "mechanism": "apt",
+    "declaration_file": "objective-c-manifest.json",
+    "packages": [
+      "ca-certificates",
+      "clang",
+      "cmake",
+      "make",
+      "gnustep-base-runtime",
+      "gnustep-make",
+      "libgnustep-base-dev",
+      "libobjc-12-dev"
+    ],
+    "require_packages_present": true
+  },
+  "verification": {
+    "type": "runtime",
+    "run_from": "/tmp/FirstObjectiveCProject",
+    "success_criteria": [
+      "all_commands_exit_zero",
+      "application_entrypoint_runs_successfully",
+      "expected_output_is_present"
+    ],
+    "expected_output": ["Hello, Objective-C is working!"],
+    "warnings_allowed": false
+  },
+  "artifacts": {
+    "retain": [
+      "CMakeLists.txt",
+      "src/main.m",
+      "README.md",
+      "CLIENT_OBJECTIVE_C_L2_INSTRUCTIONS.txt",
+      ".gitignore",
+      "objective-c-manifest.json"
+    ],
+    "exclude": [
+      "build/",
+      "l2-output/",
+      ".cache/",
+      "compile_commands.json",
+      "/tmp/FirstObjectiveCProject"
+    ]
+  },
+  "audit": {
+    "generated_by": "Codex",
+    "generated_at": "2026-07-16T00:00:00Z",
+    "checksum_algorithm": "sha256",
+    "dependency_integrity_verified": true
+  }
+}

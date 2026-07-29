@@ -1,0 +1,25 @@
+# Maven output and Java binaries
+target/
+*.class
+*.jar
+
+# Dependency and tool caches
+.m2/
+.cache/
+l2-output/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.classpath
+.project
+.settings/
+.vscode/
+.metadata/
+
+# Operating-system files
+.DS_Store
+Thumbs.db

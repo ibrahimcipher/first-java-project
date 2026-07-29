@@ -1,0 +1,13 @@
+FIRST JAVA PROJECT - LINUX L2 ESCROW INSTRUCTIONS
+
+1. Use java-manifest.json as the Java project manifest.
+2. Permit network access for apt repositories and Maven plugin downloads.
+3. Run every build.commands entry in order inside debian:12.11-slim on amd64.
+4. The build command must execute "mvn clean package" before copying artifacts.
+5. The executable Linux artifact is /tmp/FirstJavaProject.jar (no .exe suffix).
+6. Run it with: java -jar /tmp/FirstJavaProject.jar
+7. Accept the run only when its complete standard output is exactly:
+   Hello, Java is working!
+
+Do not modify objective-c-manifest.json. It is only the read-only root schema
+reference supplied for authoring java-manifest.json.

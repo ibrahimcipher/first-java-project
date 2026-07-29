@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "FirstJavaProject",
+    "version": "1.0.0",
+    "type": "java-console-application",
+    "language": "java",
+    "language_version": "21",
+    "framework": "java",
+    "compiler": "javac"
+  },
+  "runtime": {
+    "container_image": "debian:12.11-slim",
+    "os": "linux",
+    "architecture": "amd64"
+  },
+  "compilation": {
+    "source_language": "java",
+    "language_standard": "java-21",
+    "compiler": "javac",
+    "compiler_target": "21",
+    "toolchain": "msopenjdk-21",
+    "build_system": "maven",
+    "build_type": "Release"
+  },
+  "source": {
+    "root_directory": ".",
+    "source_paths": ["src/main/java/com/example/Main.java"],
+    "entrypoint": "/tmp/FirstJavaProject.jar",
+    "project_file": "pom.xml"
+  },
+  "build": {
+    "mode": "online",
+    "dependency_manager": "apt-and-maven",
+    "commands": [
+      {
+        "name": "Install OpenJDK 21, Maven, and system dependencies",
+        "command": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl gnupg maven && curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg && printf 'deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/debian/12/prod bookworm main\\n' > /etc/apt/sources.list.d/microsoft-prod.list && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends msopenjdk-21 && rm -rf /var/lib/apt/lists/*",
+        "timeout_seconds": 600
+      },
+      {
+        "name": "Clean and build application",
+        "command": "mvn clean package",
+        "timeout_seconds": 600
+      },
+      {
+        "name": "Copy and run executable JAR",
+        "command": "cp target/FirstJavaProject.jar /tmp/FirstJavaProject.jar && java -jar /tmp/FirstJavaProject.jar",
+        "timeout_seconds": 120
+      }
+    ]
+  },
+  "dependencies": {
+    "mechanism": "apt-and-maven",
+    "declaration_file": "pom.xml",
+    "packages": ["msopenjdk-21", "maven", "ca-certificates", "curl", "gnupg"],
+    "maven_plugins": [
+      "org.apache.maven.plugins:maven-compiler-plugin:3.13.0",
+      "org.apache.maven.plugins:maven-jar-plugin:3.4.2"
+    ],
+    "require_packages_present": true
+  },
+  "verification": {
+    "type": "runtime",
+    "run_from": "/tmp/FirstJavaProject.jar",
+    "success_criteria": [
+      "all_commands_exit_zero",
+      "application_entrypoint_runs_successfully",
+      "expected_output_is_exact"
+    ],
+    "expected_output": ["Hello, Java is working!"],
+    "warnings_allowed": false
+  },
+  "artifacts": {
+    "retain": [
+      "pom.xml",
+      "src/main/java/com/example/Main.java",
+      "README.md",
+      "CLIENT_JAVA_L2_INSTRUCTIONS.txt",
+      ".gitignore",
+      "java-manifest.json"
+    ],
+    "exclude": [
+      "target/",
+      "l2-output/",
+      ".cache/",
+      ".m2/",
+      "*.class",
+      "*.jar",
+      "/tmp/FirstJavaProject.jar"
+    ]
+  },
+  "audit": {
+    "generated_by": "Codex",
+    "generated_at": "2026-07-16T00:00:00Z",
+    "checksum_algorithm": "sha256",
+    "dependency_integrity_verified": true
+  }
+}
